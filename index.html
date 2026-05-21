@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRICANEX UG ISP SYSTEM</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+background:#111827;
+padding:20px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:#00d084;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00d084;
+}
+
+.hero{
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.hero-content h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:20px;
+max-width:700px;
+margin:auto;
+line-height:1.8;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:18px 40px;
+background:#00d084;
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:#00b46f;
+}
+
+.section{
+padding:80px 50px;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+color:#00d084;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#111827;
+padding:30px;
+border-radius:20px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#00d084;
+}
+
+.package{
+text-align:center;
+}
+
+.package h2{
+font-size:45px;
+margin:15px 0;
+}
+
+.shop-filters{
+display:flex;
+gap:10px;
+justify-content:center;
+margin-bottom:30px;
+flex-wrap:wrap;
+}
+
+.shop-filters button{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.shop-filters button:hover{
+background:#00d084;
+}
+
+.product img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.product-price{
+font-size:22px;
+color:#00d084;
+margin:10px 0;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.dashboard-card{
+background:#111827;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.dashboard-card h2{
+font-size:40px;
+margin-top:10px;
+}
+
+.booking-form{
+max-width:700px;
+margin:auto;
+background:#111827;
+padding:40px;
+border-radius:20px;
+}
+
+.booking-form input,
+.booking-form textarea,
+.booking-form select{
+width:100%;
+padding:15px;
+margin-bottom:20px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+}
+
+.booking-form button{
+width:100%;
+padding:18px;
+background:#00d084;
+border:none;
+border-radius:12px;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:15px;
+border-bottom:1px solid rgba(255,255,255,0.1);
+text-align:left;
+}
+
+th{
+color:#00d084;
+}
+
+.invoice-box{
+background:#111827;
+padding:30px;
+border-radius:20px;
+}
+
+.hotspot{
+text-align:center;
+background:#111827;
+padding:50px;
+border-radius:20px;
+}
+
+.hotspot input{
+width:100%;
+max-width:400px;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+}
+
+footer{
+background:#111827;
+padding:40px;
+text-align:center;
+margin-top:50px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+width:70px;
+height:70px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:35px;
+color:white;
+text-decoration:none;
+z-index:999;
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+}
+
+.hero-content h1{
+font-size:40px;
+}
+
+.section{
+padding:60px 20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">AFRICANEX UG</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Packages</a>
+<a href="#">Shop</a>
+<a href="#">Dashboard</a>
+<a href="#">Bookings</a>
+<a href="#">Hotspot</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Fast & Reliable Internet Solutions</h1>
+
+<p>
+AFRICANEX UG provides high speed internet,
+router sales, hotspot solutions, billing systems,
+and secure payment collection for homes and businesses.
+</p>
+
+<a href="https://pay.iotec.io/p/02603750" class="btn" target="_blank">
+Pay Internet Subscription
+</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Internet Packages</h2>
+
+<div class="cards">
+
+<div class="card package">
+<h3>Home Basic</h3>
+<h2>5 Mbps</h2>
+<p>UGX 50,000 / Month</p>
+<a href="#" class="btn">Subscribe</a>
+</div>
+
+<div class="card package">
+<h3>Business Plus</h3>
+<h2>20 Mbps</h2>
+<p>UGX 150,000 / Month</p>
+<a href="#" class="btn">Subscribe</a>
+</div>
+
+<div class="card package">
+<h3>Unlimited Pro</h3>
+<h2>50 Mbps</h2>
+<p>UGX 300,000 / Month</p>
+<a href="#" class="btn">Subscribe</a>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Router Shop</h2>
+
+<div class="shop-filters">
+<button>All</button>
+<button>New</button>
+<button>Used</button>
+<button>MikroTik</button>
+<button>Ubiquiti</button>
+</div>
+
+<div class="cards">
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1593642532973-d31b6557fa68?q=80&w=1200&auto=format&fit=crop">
+<h3>MikroTik RB951</h3>
+<p>Professional ISP Router</p>
+<div class="product-price">UGX 250,000</div>
+<a href="#" class="btn">Buy Now</a>
+</div>
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1563770660941-10a63607692e?q=80&w=1200&auto=format&fit=crop">
+<h3>Ubiquiti NanoStation</h3>
+<p>Wireless Outdoor Device</p>
+<div class="product-price">UGX 450,000</div>
+<a href="#" class="btn">Buy Now</a>
+</div>
+
+<div class="card product">
+<img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=1200&auto=format&fit=crop">
+<h3>TP-Link Router</h3>
+<p>Home WiFi Router</p>
+<div class="product-price">UGX 120,000</div>
+<a href="#" class="btn">Buy Now</a>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">ISP Billing Dashboard</h2>
+
+<div class="dashboard">
+
+<div class="dashboard-card">
+<h3>Total Customers</h3>
+<h2>125</h2>
+</div>
+
+<div class="dashboard-card">
+<h3>Monthly Revenue</h3>
+<h2>UGX 5M</h2>
+</div>
+
+<div class="dashboard-card">
+<h3>Active Users</h3>
+<h2>110</h2>
+</div>
+
+<div class="dashboard-card">
+<h3>Pending Bills</h3>
+<h2>15</h2>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Customer Management</h2>
+
+<div class="invoice-box">
+
+<table>
+
+<thead>
+<tr>
+<th>Customer</th>
+<th>Package</th>
+<th>Status</th>
+<th>Balance</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>John Doe</td>
+<td>20 Mbps</td>
+<td>Active</td>
+<td>UGX 0</td>
+</tr>
+
+<tr>
+<td>Sarah</td>
+<td>50 Mbps</td>
+<td>Pending</td>
+<td>UGX 80,000</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Installation Booking</h2>
+
+<div class="booking-form">
+
+<input type="text" placeholder="Full Name">
+<input type="text" placeholder="Phone Number">
+<input type="text" placeholder="Location">
+
+<select>
+<option>Select Package</option>
+<option>5 Mbps</option>
+<option>20 Mbps</option>
+<option>50 Mbps</option>
+</select>
+
+<textarea rows="5" placeholder="Additional Information"></textarea>
+
+<button>Book Installation</button>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Automatic Invoice Generator</h2>
+
+<div class="invoice-box">
+
+<h3>Invoice #001</h3>
+
+<p>Customer: John Doe</p>
+<p>Package: 20 Mbps Business</p>
+<p>Amount: UGX 150,000</p>
+<p>Status: Paid</p>
+
+<a href="#" class="btn">Download Invoice</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">Customer Hotspot Login</h2>
+
+<div class="hotspot">
+
+<h3>WiFi Login Portal</h3>
+
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+
+<br>
+
+<a href="#" class="btn">Connect Internet</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>AFRICANEX UG</h2>
+
+<p>
+Reliable Internet Solutions • Router Sales • Hotspot Systems
+</p>
+
+<p>
+Phone:
+0771174619 |
+0740217802 |
+0790161683
+</p>
+
+<p>Email: africanexug@gmail.com</p>
+
+<p>
+© 2026 AFRICANEX UG — Registered & Certified
+</p>
+
+</footer>
+
+<a class="whatsapp" href="https://wa.me/256740217802" target="_blank">
+☎
+</a>
+
+</body>
+</html>
